@@ -1,0 +1,25 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: var(--bg-alt);
+  box-shadow: var(--shadow);
+}
+
+.img {
+  object-fit: cover;
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--line);
+  border-radius: inherit;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 1rem;
+}

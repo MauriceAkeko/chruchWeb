@@ -1,0 +1,244 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  padding-top: var(--header-h);
+  overflow: hidden;
+  background: radial-gradient(60% 60% at 25% 45%, #ffffff 0%, var(--bg-alt) 80%);
+}
+
+/* Fond chaud qui apparaît quand l'onglet « demande » est actif */
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 60% at 25% 45%, #fff3dc 0%, var(--bg-alt) 80%);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  pointer-events: none;
+}
+.page[data-mode="demande"]::before {
+  opacity: 1;
+}
+
+.stage {
+  position: relative;
+  height: 34svh;
+  min-height: 15rem;
+}
+
+.panel {
+  position: relative;
+  padding: 0 var(--pad) 3rem;
+  max-width: 40rem;
+  margin-inline: auto;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: 1fr minmax(30rem, 38rem);
+    align-items: stretch;
+    padding-right: max(var(--pad), calc((100vw - var(--wrap)) / 2));
+  }
+  .stage {
+    height: auto;
+    min-height: calc(100svh - var(--header-h));
+  }
+  .panel {
+    margin-inline: 0;
+    padding: 2.5rem 0 3rem;
+    align-self: center;
+  }
+}
+
+.title {
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+/* Onglets façon « contrôle segmenté » */
+.tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+  padding: 0.25rem;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 999px;
+}
+
+.tab {
+  padding: 0.5rem 1.1rem;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.tab:hover {
+  color: var(--ink);
+}
+.tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+.card {
+  margin-top: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--surface);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow);
+}
+
+.intro {
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+  max-width: 34rem;
+}
+
+.grid {
+  display: grid;
+  gap: 0 1rem;
+}
+@media (min-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-s);
+  border: 1px solid transparent;
+  background: var(--bg-alt);
+  font-size: 1rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+.field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.18);
+}
+.field [aria-invalid="true"] {
+  border-color: var(--danger);
+  background: #fff5f5;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.submit {
+  width: 100%;
+  min-height: 3.1rem;
+  margin-top: 0.4rem;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.submit:hover {
+  background: var(--accent-hover);
+}
+.submit:active {
+  transform: scale(0.99);
+}
+
+.note {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Message envoyé ---------- */
+.sent h2 {
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+.sent p {
+  margin-top: 0.75rem;
+  max-width: 34rem;
+}
+.sentActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.link {
+  background: none;
+  border: 0;
+  padding: 0.15rem 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--accent);
+  cursor: pointer;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.alt {
+  color: var(--muted);
+}
+.alt a {
+  color: var(--accent);
+  font-weight: 500;
+}
+.alt a:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page::before {
+    transition: none;
+  }
+}

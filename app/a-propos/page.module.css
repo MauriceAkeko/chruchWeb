@@ -1,0 +1,75 @@
+.h2 {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 600;
+}
+
+/* ---------- Valeurs ---------- */
+.values {
+  background: var(--bg-alt);
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.valueGrid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 760px) {
+  .valueGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.value {
+  padding: clamp(1.4rem, 3vw, 2rem);
+  background: var(--surface);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow);
+}
+
+.value h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.value p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  max-width: 30rem;
+}
+
+/* ---------- Responsables ---------- */
+.leaders {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.leaderGrid {
+  display: grid;
+  gap: 2.5rem 2rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 760px) {
+  .leaderGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.leader h3 {
+  margin-top: 1.1rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.role {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.bio {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
